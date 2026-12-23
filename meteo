@@ -16,37 +16,64 @@
     }
     header {
       background-color: #1e293b;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #334155;
-      gap: 10px;
+      gap: 12px;
     }
-    h1 { font-size: 1.2rem; color: #38bdf8; }
+    .header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+    h1 { font-size: 1.15rem; color: #38bdf8; }
+    
+    /* Riquadro Dati Live */
+    .live-weather {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .weather-badge {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .weather-badge strong { color: #38bdf8; }
+    .weather-badge span.temp { color: #fbbf24; font-weight: bold; }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     button.tab-btn {
       background: #334155;
       color: #e2e8f0;
-      border: none; 
-      padding: 8px 14px;
+      border: none;
+      padding: 7px 12px;
       border-radius: 6px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       transition: 0.2s;
     }
     button.tab-btn:hover { background: #475569; }
     button.tab-btn.active { background: #0284c7; color: white; }
+    
     .quick-links {
       background-color: #1e293b;
-      padding: 8px 20px;
-      font-size: 0.85rem;
+      padding: 7px 20px;
+      font-size: 0.8rem;
       display: flex;
       flex-wrap: wrap;
       gap: 15px;
@@ -55,9 +82,9 @@
     .quick-links a {
       color: #94a3b8;
       text-decoration: none;
-      transition: 0.2s;
     }
     .quick-links a:hover { color: #38bdf8; text-decoration: underline; }
+    
     .map-container {
       flex: 1;
       position: relative;
@@ -75,37 +102,48 @@
 <body>
 
   <header>
-    <h1>📡 Control Room Meteo & Monitoraggio</h1>
+    <div class="header-left">
+      <h1>📡 Control Room FVG</h1>
+      <div class="live-weather">
+        <div class="weather-badge" id="meteo-palmanova">
+          <strong>Palmanova:</strong> Caricamento...
+        </div>
+        <div class="weather-badge" id="meteo-udine">
+          <strong>Udine:</strong> Caricamento...
+        </div>
+      </div>
+    </div>
+
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('windy', this)">🌬️ Windy (Vento/Meteo)</button>
-      <button class="tab-btn" onclick="openTab('radar', this)">🌧️ Radar Protezione Civile</button>
-      <button class="tab-btn" onclick="openTab('fulmini', this)">⚡ Fulmini Live</button>
-      <button class="tab-btn" onclick="openTab('incendi', this)">🔥 Incendi (NASA)</button>
-      <button class="tab-btn" onclick="openTab('aerei', this)">✈️ Spazio Aereo</button>
+      <button class="tab-btn active" onclick="openTab('windy', this)">🌬️ Windy</button>
+      <button class="tab-btn" onclick="openTab('radar', this)">🌧️ Radar DPC</button>
+      <button class="tab-btn" onclick="openTab('fulmini', this)">⚡ Fulmini</button>
+      <button class="tab-btn" onclick="openTab('incendi', this)">🔥 Incendi</button>
+      <button class="tab-btn" onclick="openTab('aerei', this)">✈️ Aerei</button>
     </div>
   </header>
 
   <div class="quick-links">
-    <span><strong>Link Rapidi Emergenze & Dati:</strong></span>
-    <a href="https://monitor.protezionecivile.fvg.it/" target="_blank">🌊 Idrometri & Alluvioni FVG</a>
-    <a href="https://www.accuweather.com/it/it/udine/213118/weather-radar/213118" target="_blank">🌦️ Radar AccuWeather Udine</a>
-    <a href="https://copernicus.eu" target="_blank">🔥 Rischio Incendi Europa (EFFIS)</a>
+    <span><strong>Portali Ufficiali:</strong></span>
+    <a href="https://protezionecivile.fvg.it" target="_blank">🌊 Idrometri & Fiumi FVG</a>
+    <a href="https://accuweather.com" target="_blank">🌦️ AccuWeather Udine</a>
+    <a href="https://copernicus.eu" target="_blank">🔥 Rischio Incendi Europa</a>
     <a href="https://ingv.it" target="_blank">🌋 Terremoti INGV</a>
-    <a href="https://osmer.fvg.it" target="_blank">🏔️ Previsioni OSMER ARPA FVG</a>
+    <a href="https://osmer.fvg.it" target="_blank">🏔️ OSMER ARPA FVG</a>
   </div>
 
   <div class="map-container">
-    <!-- 1. WINDY -->
+    <!-- 1. WINDY (Embed ufficiale centrato su Palmanova/FVG) -->
     <iframe id="windy" class="active"
-      src="https://windy.com">
+      src="https://windy.com°C&metricWind=km/h&zoom=8&overlay=wind&product=ecmwf&level=surface&lat=45.905&lon=13.310">
     </iframe>
 
     <!-- 2. RADAR PROTEZIONE CIVILE -->
     <iframe id="radar"
-      src="https://radar.protezionecivile.it/">
+      src="https://protezionecivile.it">
     </iframe>
 
-    <!-- 3. BLITZORTUNG FULMINI -->
+    <!-- 3. BLITZORTUNG FULMINI (Centrato su Nord-Est Italia) -->
     <iframe id="fulmini"
       src="https://blitzortung.org">
     </iframe>
@@ -122,16 +160,41 @@
   </div>
 
   <script>
+    // Cambio scheda
     function openTab(tabId, btn) {
-      // Nasconde tutti gli iframe
       document.querySelectorAll('iframe').forEach(frame => frame.classList.remove('active'));
-      // Rimuove stato attivo dai pulsanti
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      
-      // Mostra la mappa scelta
       document.getElementById(tabId).classList.add('active');
       btn.classList.add('active');
     }
+
+    // Recupero dati meteo live per Palmanova e Udine (API Open-Meteo)
+    async function aggiornaMeteoLocale(elementId, nome, lat, lon) {
+      try {
+        const url = `https://open-meteo.com{lat}&longitude=${lon}&current=temperature_2m,precipitation,wind_speed_10m`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const current = data.current;
+
+        document.getElementById(elementId).innerHTML = `
+          <strong>${nome}:</strong> 
+          <span class="temp">${current.temperature_2m}°C</span> | 
+          💨 ${current.wind_speed_10m} km/h | 
+          💧 ${current.precipitation} mm
+        `;
+      } catch (err) {
+        document.getElementById(elementId).innerHTML = `<strong>${nome}:</strong> Dati non disp.`;
+      }
+    }
+
+    // Avvio al caricamento e aggiornamento automatico ogni 10 minuti
+    function caricaTuttiIDati() {
+      aggiornaMeteoLocale('meteo-palmanova', 'Palmanova', 45.9054, 13.3100);
+      aggiornaMeteoLocale('meteo-udine', 'Udine', 46.0649, 13.2307);
+    }
+
+    caricaTuttiIDati();
+    setInterval(caricaTuttiIDati, 600000);
   </script>
 
 </body>
